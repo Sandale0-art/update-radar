@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light"><head><meta charset="utf-8"><title>Radar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EFE8;--ink:#14130F;--mid:#7A766C;--line:#CFC9BC;--soft:#E7E2D6;--red:#D8432B;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14130F;--ink:#F2EFE8;--mid:#9B968A;--line:#3b3832;--soft:#201e19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14130F;--ink:#F2EFE8;--mid:#9B968A;--line:#3b3832;--soft:#201e19;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:18px 20px 80px}
+.cap{font:500 10.5px Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.top{display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.hero{position:relative;height:272px;border-bottom:1px solid var(--ink);overflow:hidden}
+.pz{position:absolute;inset:0;transform:translate3d(calc(var(--px,0)*var(--k)*1px),calc(var(--py,0)*var(--k)*1px),0);will-change:transform;pointer-events:none}
+.sun{position:absolute;right:30px;top:40px;width:128px;height:128px;border-radius:50%;background:var(--red);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both,br 7s 1.6s ease-in-out infinite}
+@keyframes rise{from{transform:translateY(90px);opacity:0}}@keyframes br{50%{transform:scale(1.035)}}
+.kj{position:absolute;left:-4px;top:16px;font:700 118px/1 "Shippori Mincho B1",serif;letter-spacing:-.04em;mix-blend-mode:multiply;color:var(--ink);animation:fi 1s .1s both}
+[data-theme="dark"] .kj{mix-blend-mode:screen}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+.vt{position:absolute;right:0;top:14px;writing-mode:vertical-rl;font:500 11px "Zen Kaku Gothic New",sans-serif;letter-spacing:.35em;color:var(--mid);animation:fi 1s .5s both}
+.ttl{position:absolute;left:0;top:140px;animation:fi 1s .3s both}
+.ttl b{display:block;font:600 30px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ttl span{font-size:12.5px;color:var(--mid)}
+.s{position:absolute;left:0;right:0;background:var(--ink);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:0 100%;mask-position:0 100%}
+@@MASKS@@
+@keyframes dr{to{-webkit-mask-position-x:-400px;mask-position-x:-400px}}
+.pause *{animation-play-state:paused!important}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.sc div{padding:14px 0 14px 14px;border-left:1px solid var(--line)}.sc div:first-child{padding-left:0;border-left:0}
+.sc b{display:block;font:500 34px/1.1 Barlow,sans-serif;letter-spacing:-.02em}
+.ctl{display:flex;align-items:center;gap:18px;margin:18px 0 6px}
+.go{font:600 13px Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--bg);border:0;border-radius:2px;padding:14px 20px;cursor:pointer}
+.go:active{transform:translateY(2px)}.go[disabled]{opacity:.5}
+.tx{font:500 12.5px "Zen Kaku Gothic New",sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:0;cursor:pointer}
+.st{font-size:12.5px;color:var(--mid);margin:6px 0 0}
+.sec{display:flex;align-items:baseline;gap:10px;margin:36px 0 6px}
+.sec i{font:500 12px Barlow,sans-serif;color:var(--red);font-style:normal}
+.sec b{font:700 23px "Shippori Mincho B1",serif}
+.sec:after{content:"";flex:1;height:1px;background:var(--ink);transform:translateY(-4px)}
+.os{display:flex;gap:10px;overflow-x:auto;margin:10px -20px 0;padding:0 20px 10px;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:900px}.os::-webkit-scrollbar{display:none}
+.t,.fd{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform;position:relative}
+.t{flex:0 0 150px;height:200px;scroll-snap-align:start;padding:13px;display:flex;flex-direction:column;border:1px solid var(--ink);border-radius:3px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:5px 6px 0 var(--line)}
+.t0{background:var(--ink);color:var(--bg)}.t1{background:var(--bg)}.t2{background:var(--red);color:#fff;border-color:var(--red)}.t3{background:var(--soft)}
+.t .cap{color:inherit;opacity:.65}
+.t h3{font:700 22px/1.15 "Shippori Mincho B1",serif;margin:6px 0 0}
+.t .v{margin-top:auto;font:500 36px/1 Barlow,sans-serif;letter-spacing:-.03em}
+.t p{margin:6px 0 0;font-size:11.5px;line-height:1.4;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;perspective:900px}
+.fd{position:relative;height:170px;padding:12px;border:1px solid var(--ink);border-radius:3px;background:var(--soft);text-align:left;font:inherit;color:var(--ink);cursor:pointer;transform-style:preserve-3d;box-shadow:5px 6px 0 var(--line);animation:fl 6s ease-in-out infinite}
+.fd:nth-child(2n){animation-delay:-3s}.fd:nth-child(3n){animation-delay:-1.5s}
+@keyframes fl{50%{translate:0 -4px}}
+.fi{position:absolute;right:12px;top:12px;width:78px;height:70px;transform-style:preserve-3d}
+.fi i{position:absolute;width:40px;height:40px;border-radius:9px;overflow:hidden;background:var(--c);border:1px solid var(--ink);box-shadow:3px 4px 0 rgba(20,19,15,.18)}
+.fi i img{width:100%;height:100%;object-fit:cover;display:block}
+.fi i:nth-child(1){left:0;top:20px;transform:translateZ(8px)}.fi i:nth-child(2){left:20px;top:10px;transform:translateZ(28px)}.fi i:nth-child(3){left:38px;top:0;transform:translateZ(48px)}
+.fn{position:absolute;left:12px;bottom:34px;font:700 22px "Shippori Mincho B1",serif;transform:translateZ(30px)}
+.fc{position:absolute;left:12px;bottom:12px;font:500 11.5px Barlow,sans-serif;color:var(--mid);transform:translateZ(18px)}
+.fc b{color:var(--red);font-weight:600}
+.num{position:absolute;left:12px;top:6px;font:500 11px Barlow,sans-serif;color:var(--mid)}
+.it{border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 66px}
+.ih{display:grid;grid-template-columns:34px 1fr auto;gap:0 12px;align-items:center;width:100%;padding:12px 0;background:none;border:0;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ih.ni{grid-template-columns:1fr auto}
+.ic{position:relative;width:34px;height:34px;border-radius:8px;overflow:hidden;background:var(--c)}
+.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nm{font-weight:500;font-size:16px}
+.sb{font:400 12px Barlow,"Zen Kaku Gothic New",sans-serif;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.vr{font:500 14px Barlow,sans-serif;text-align:right;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seal{display:inline-grid;place-items:center;width:17px;height:17px;background:var(--red);color:#fff;font:700 11px "Shippori Mincho B1",serif;margin-left:7px;vertical-align:2px;border-radius:2px;animation:st .7s .4s both}
+@keyframes st{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
+.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}.it.open .bd{grid-template-rows:1fr}.bd>div{overflow:hidden}
+.bi{padding:2px 0 16px}
+.bn{width:100%;border-radius:4px;margin-bottom:10px;display:block;border:1px solid var(--line)}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 10px}.dl span{display:block;font:500 9.5px Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}.dl b{font:500 15px Barlow,sans-serif}
+.sn{font-size:13px;line-height:1.55;margin:4px 0 10px}
+.hs{font:400 12px Barlow,sans-serif;color:var(--mid);padding:2px 0}.hs b{color:var(--ink);font-weight:500}
+.er{color:var(--red);font-size:12.5px}
+.bi a,.bi .tx{margin-right:16px;color:var(--ink)}
+.bk{position:fixed;inset:0;background:rgba(20,19,15,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}.bk.on{opacity:1;pointer-events:auto}
+.sh{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:88%;overflow-y:auto;background:var(--bg);border:1px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;padding:10px 20px 40px;z-index:21;transform-origin:50% 100%;transform:perspective(1000px) rotateX(26deg) translateY(104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.sh.on{transform:perspective(1000px) rotateX(0) translateY(0)}
+.gr{width:40px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sh h2{font:700 30px/1.1 "Shippori Mincho B1",serif;margin:2px 0 4px}
+.q{width:100%;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);font:400 15px "Zen Kaku Gothic New",sans-serif;padding:10px 0;margin:10px 0 4px;outline:0;border-radius:0}
+.q::placeholder{color:var(--mid)}
+.gl{margin:16px 0 2px}
+.mr{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.mr .mn{flex:1;min-width:0;font-weight:500}.mr .md{font:400 12px Barlow,sans-serif;color:var(--mid)}
+.chip{font:600 10.5px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--mid);color:var(--mid);white-space:nowrap}
+.chip.out{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.roll{border-color:var(--red);color:var(--red)}
+.mine{font:700 10px "Shippori Mincho B1",serif;color:#fff;background:var(--red);padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:1px}
+.ft{margin-top:46px;padding-top:14px;border-top:1px solid var(--ink);font-size:11.5px;color:var(--mid);line-height:1.6}
+.wm{display:flex;align-items:center;gap:12px;margin-top:16px}
+.hk{width:46px;height:46px;border:2px solid var(--red);border-radius:5px;color:var(--red);display:grid;place-items:center;font:700 26px "Shippori Mincho B1",serif;transform:rotate(-5deg);position:relative}
+.hk:after{content:"";position:absolute;inset:3px;border:1px solid var(--red);border-radius:2px;opacity:.5}
+.wm b{display:block;font:600 15px Barlow,sans-serif;letter-spacing:.2em;color:var(--ink)}
+.vw{position:fixed;right:5px;bottom:90px;writing-mode:vertical-rl;font:500 9.5px Barlow,sans-serif;letter-spacing:.35em;color:var(--mid);opacity:.55;pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t::after,.fd::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.5),transparent 58%);opacity:var(--ga,0);transition:opacity .35s;mix-blend-mode:soft-light}
+.kj{pointer-events:auto;cursor:pointer}
+.dg{position:absolute;right:30px;top:40px;width:128px;height:128px;pointer-events:auto;touch-action:none;cursor:grab;will-change:transform}
+.dg .sun{position:static;width:100%;height:100%;background:var(--sunc,var(--red))}
+#hero[data-n="1"]{--sunc:#E9E4D4}#hero[data-n="1"] .sun{box-shadow:0 0 0 1px var(--ink),0 0 46px rgba(233,228,212,.7)}
+.stars i{position:absolute;width:3px;height:3px;background:var(--ink);border-radius:50%;opacity:0;animation:tw 3s infinite}#hero[data-n="1"] .stars i{opacity:.8}@keyframes tw{50%{opacity:.15}}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:15;display:flex;gap:4px;padding:5px;background:var(--bg);border:1px solid var(--ink);border-radius:4px;box-shadow:5px 6px 0 var(--line)}
+.dock button{font:600 12px Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:none;border:0;color:var(--ink);padding:12px 15px;border-radius:2px;cursor:pointer;transition:transform .12s}
+.dock .go{background:var(--ink);color:var(--bg)}.dock button:active{transform:translateY(2px) scale(.96)}.dock .go[disabled]{opacity:.55}
+.ts{position:fixed;left:50%;bottom:86px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);font:500 13px "Zen Kaku Gothic New",sans-serif;padding:9px 16px;border-radius:2px;opacity:0;transition:.4s;z-index:30;pointer-events:none;white-space:nowrap}.ts.on{opacity:1;transform:translate(-50%,0)}
+.pt{position:fixed;top:-20px;width:11px;height:8px;background:#E8A0A8;border-radius:80% 0 80% 0;z-index:25;pointer-events:none;animation:pf linear forwards}
+@keyframes pf{to{transform:translate3d(var(--dx),112vh,0) rotate(560deg);opacity:.85}}
+.cal{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cal .dd{font:500 28px/1 Barlow,sans-serif;letter-spacing:-.03em}.cal .dd small{display:block;font:500 10px Barlow,sans-serif;letter-spacing:.16em;color:var(--mid);text-transform:uppercase}
+.fe{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.fe b{font-weight:500}.fe em{font-style:normal;color:var(--mid);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36%}.fe span{margin-left:auto;font:400 12px Barlow,sans-serif;color:var(--mid);white-space:nowrap}
+.gr{height:22px;background:none;border-radius:0;margin:0 0 4px;position:relative;touch-action:none;cursor:grab}.gr:before{content:"";position:absolute;left:50%;top:8px;width:42px;height:4px;margin-left:-21px;border-radius:9px;background:var(--line)}
+.wd{grid-column:1/-1;border-top:1px solid var(--line);padding-top:6px}.wd b{font:500 14px "Zen Kaku Gothic New",sans-serif!important}
+.vw{bottom:96px}main{padding-bottom:110px}
+#hk{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+</style></head><body><main>
+<div class="top"><span class="cap">Update Radar</span><span class="cap" id="dt"></span></div>
+<div class="hero" id="hero" data-n="0"><div class="pz" style="--k:-7"><div class="kj" id="kj">更新</div></div><div class="pz" style="--k:12"><div class="dg" id="dg"><div class="sun"></div></div></div><div class="stars"><i style="left:12%;top:16%"></i><i style="left:34%;top:9%;animation-delay:.8s"></i><i style="left:58%;top:20%;animation-delay:1.5s"></i><i style="left:74%;top:8%;animation-delay:2.1s"></i><i style="left:46%;top:36%;animation-delay:.4s"></i></div><div class="vt">アップデート・レーダー</div>
+<div class="ttl"><b id="ttl">Radar</b><span>версии приложений, игр и систем на одном листе</span></div>
+<div class="s s2" style="--k:0"></div><div class="s s1"></div></div>
+<div class="sc"><div><span class="cap">Следим</span><b id="a">0</b></div><div><span class="cap">Новое</span><b id="b">0</b></div><div><span class="cap">Проверка</span><b id="c">—</b></div></div>
+<div class="sec"><i>01</i><b>予定</b><span class="cap">Ближайшее</span></div><div id="cal"></div>
+<div class="sec"><i>02</i><b>システム</b><span class="cap">Системы · нажми на телефон</span></div><div class="os" id="os"></div>
+<div class="sec"><i>03</i><b>カタログ</b><span class="cap">Каталог · нажми на папку</span></div><div class="fg" id="fg"></div>
+<div class="sec"><i>04</i><b>履歴</b><span class="cap">Лента изменений</span></div><div id="feed"></div>
+<div class="ft">Источники: Aptoide, Steam, GitHub, endoflife.date, Google News, расписания realme и Samsung, списки Apple. Даты волн — начало раздачи, до конкретного телефона и страны обновление может дойти позже. Aptoide отстаёт от Google Play на день-два.
+<div class="wm"><div class="hk" id="hk">作</div><div><b>SANDALE0</b><span class="cap">design &amp; code · 2026</span></div></div></div>
+</main>
+<div class="vw">sandale0 ・ radar</div>
+<div class="dock"><button class="go" id="go">Проверить</button><button id="snd">звук</button><button id="th" aria-label="Тема">◐</button></div><div class="ts" id="ts"></div><div class="bk" id="bk"></div><div class="sh" id="sh"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"#";
+const p2=n=>String(n).padStart(2,"0"),DAY=864e5;
+const fmt=t=>{const d=new Date(t);return p2(d.getDate())+"."+p2(d.getMonth()+1)+" "+p2(d.getHours())+":"+p2(d.getMinutes())};
+const fd=t=>{const d=new Date(t);return p2(d.getDate())+"."+p2(d.getMonth()+1)+"."+d.getFullYear()};
+const fN=n=>n>=1e6?(n/1e6).toFixed(1)+" млн":n>=1e3?Math.round(n/1e3)+" тыс":String(n);
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?"сейчас":m<60?m+" мин назад":m<1440?Math.floor(m/60)+" ч назад":Math.floor(m/1440)+" дн. назад"};
+const dAgo=s=>{const t=Date.parse(s);if(!t)return"";const n=Math.floor((Date.now()-t)/DAY);return n<=0?"сегодня":n===1?"вчера":n+" дн. назад"};
+let D={items:[]},snd=localStorage.getItem("snd")!=="0",prev=null,busy=false,os=localStorage.getItem("os")==="1",RD={},sig0="",manual=null;
+try{RD=JSON.parse(localStorage.getItem("rd")||"{}")}catch(e){}
+$("dt").textContent=new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"long",year:"numeric"});
+/* ---------- sound: kalimba-like plucks on a Japanese scale, soft room reverb ---------- */
+let AC=null,MG=null,CV=null,lastS=0;
+const HI=[220,246.94,261.63,329.63,349.23,440,493.88,523.25,659.25,698.46,880];
+function ac(){if(AC)return AC;try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.6;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3800;MG.connect(lp);lp.connect(AC.destination);
+  const len=Math.floor(AC.sampleRate*1.9),b=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+  CV=AC.createConvolver();CV.buffer=b;const w=AC.createGain();w.gain.value=.42;CV.connect(w);w.connect(MG)}catch(e){AC=null}return AC}
+function pl(f,d,v,len){const a=ac();if(!a)return;a.resume();const t=a.currentTime+d,L=len||1.5,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+L);
+  [[1,1],[2,.2],[5.4,.05]].forEach(([m,k])=>{const o=a.createOscillator(),q=a.createGain();o.type="sine";o.frequency.value=f*m;q.gain.value=k;o.connect(q);q.connect(g);o.start(t);o.stop(t+L+.1)});
+  g.connect(MG);const s=a.createGain();s.gain.value=.6;g.connect(s);s.connect(CV)}
+const SND={tap:()=>pl(HI[5+Math.floor(Math.random()*4)],0,.02),drag:n=>pl(HI[2+(((n%7)+7)%7)],0,.016,.9),open:()=>[3,5,8].forEach((k,i)=>pl(HI[k],i*.07,.026)),close:()=>[8,5].forEach((k,i)=>pl(HI[k],i*.08,.02)),ok:()=>{pl(HI[5],0,.026);pl(HI[8],.11,.026)},news:()=>[5,7,8,10].forEach((k,i)=>pl(HI[k],i*.12,.028)),gong:()=>{pl(110,0,.07,3.2);pl(165,.02,.03,2.6)}};
+const S=(n,a)=>{if(!snd)return;const t=performance.now();if(t-lastS<(n==="drag"?90:55))return;lastS=t;SND[n](a)};
+function toast(t){const e=$("ts");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2300)}
+/* ---------- helpers ---------- */
+const isNew=i=>i.fresh&&RD[i.key]!==i.version;
+const ok=i=>i.version&&i.version!=="нет данных";
+const iconUrl=i=>i.kind==="steam"&&i.appid?"https://cdn.akamai.steamstatic.com/steam/apps/"+i.appid+"/library_600x900.jpg":(i.icon||"");
+function nextEst(i){const H=(i.history||[]).map(h=>Date.parse(h.d)).filter(x=>x).sort((a,b)=>a-b);if(H.length<2)return null;let s=0;for(let k=1;k<H.length;k++)s+=H[k]-H[k-1];const avg=s/(H.length-1);if(avg<DAY)return null;return{t:H[H.length-1]+avg,gap:Math.round(avg/DAY)}}
+function nextTxt(i){const x=nextEst(i);if(!x)return"дата неизвестна";return x.t>Date.now()?"≈ "+fd(x.t)+" · оценка, обычно раз в "+x.gap+" дн.":"скоро · обычно раз в "+x.gap+" дн."}
+/* ---------- phones ---------- */
+const mk=(d,l,s)=>s.split(",").map(n=>["realme "+n.trim(),d,l]);
+const PH={
+ realme:{t:"realme",os:"ColorOS 17",src:"расписание realme от 30.10.2026",last:"29.10.2026 · старт ColorOS 17",next:"волна декабря 2026, глобальный план 29.12",rows:[
+  ...mk("2026-10-29","29 октября 2026","GT 8 Pro,GT 8 Pro Dream Edition"),...mk("2026-10-30","30 октября 2026","GT 7 Pro,16 Pro+ 5G,16 Pro 5G"),
+  ...mk("2026-11-01","ноябрь 2026","GT 7,GT 7 Dream Edition,GT 7T,16 5G,16 Lite 5G,15 Pro 5G,15 5G,15x 5G,15T 5G,P4 Pro 5G,P4 5G,Narzo 90 5G,Narzo 90x 5G"),
+  ...mk("2026-12-01","декабрь 2026","GT 6,GT 6T,16T 5G,16x 5G,14 Pro+ 5G,14 Pro 5G,14 5G,14T 5G,14x 5G,P4s 5G,P4x 5G,P4R 5G,P4 Power 5G,P3 Pro 5G,P3 5G,P3 Ultra 5G,P3 Lite 5G,P3x 5G,Narzo Power 5G,Narzo 100x 5G,Narzo 80 Pro 5G,Narzo 80 Lite 5G,Narzo 80x 5G"),
+  ...mk("2027-01-01","1 квартал 2027","P4 Lite,Narzo 80 Lite,Note 80,Note 80s,Note 70,Note 70s,Note 70T")]},
+ samsung:{t:"Samsung Galaxy",os:"One UI 9 · Android 17",src:"обзор TechRepublic от 05.10.2026",last:"16.09.2026 · One UI 9 на Galaxy S26",next:"One UI 9.5 в бете, дата стабильной не объявлена",rows:[
+  ...["Z Fold8 Ultra","Z Fold8","Z Flip8"].map(n=>["Galaxy "+n,"out","с завода"]),
+  ...["S26 Ultra","S26+","S26"].map(n=>["Galaxy "+n,"out","вышла с 16.09.2026"]),
+  ...["S25 Ultra","S25+","S25","S25 Edge","S25 FE"].map(n=>["Galaxy "+n,"out","вышла (Корея), в других странах поэтапно"]),
+  ...["Z Fold7","Z Flip7"].map(n=>["Galaxy "+n,"out","вышла, США с 02.10.2026"]),
+  ...["S24 Ultra","S24+","S24","S24 FE","S23 Ultra","S23+","S23","S23 FE","Z Fold6","Z Flip6","Z Fold5","Z Flip5"].map(n=>["Galaxy "+n,"soon","ожидается, точной даты нет"])]},
+ iphone:{t:"iPhone",os:"iOS 27",src:"списки Apple и обзоры, сентябрь-октябрь 2026",last:"14.09.2026 · выход iOS 27",next:"дата следующей версии не объявлена",rows:[
+  ...["18 Pro Max","18 Pro","Duo"].map(n=>["iPhone "+n,"out","с завода"]),
+  ...["Air","17 Pro Max","17 Pro","17","16e","16 Pro Max","16 Pro","16 Plus","16","15 Pro Max","15 Pro","15 Plus","15","14 Pro Max","14 Pro","14 Plus","14","13 Pro Max","13 Pro","13","13 mini","12 Pro Max","12 Pro","12","12 mini","11 Pro Max","11 Pro","11"].map(n=>["iPhone "+n,"out","вышла с 14.09.2026"]),
+  ["iPhone SE (3-го поколения)","out","вышла с 14.09.2026"],["iPhone SE (2-го поколения)","out","вышла с 14.09.2026"]]}};
+function state(r){if(r[1]==="out"||r[1]==="soon")return r[1];return new Date(r[1])<=new Date()?"roll":"soon"}
+const SL={out:"вышла",roll:"идёт раздача",soon:"ожидается"};
+const G=[
+ {id:"steam",n:"Steam",m:k=>k.startsWith("steam:")||k==="app:com.valvesoftware.android.steam.community"},
+ {id:"google",n:"Google",m:k=>/^app:com\.(android\.chrome|google\.)/.test(k)},
+ {id:"chat",n:"Общение",m:k=>/^app:(org\.telegram|com\.discord|com\.zhiliaoapp)/.test(k)},
+ {id:"games",n:"Игры",m:k=>/^app:(com\.mojang|com\.miHoYo)/.test(k)},
+ {id:"tools",n:"Инструменты",m:k=>k.startsWith("gh:")}];
+const members=g=>D.items.map((x,n)=>[x,n]).filter(p=>p[0].kind!=="device"&&ok(p[0])&&g.m(p[0].key));
+/* ---------- sheet ---------- */
+let isOpen=false;const sh=$("sh");
+function openSheet(h){sh.innerHTML='<div class="gr"></div>'+h;sh.scrollTop=0;$("bk").classList.add("on");sh.classList.add("on");if(!isOpen){isOpen=true;try{history.pushState({s:1},"")}catch(e){}}S("open")}
+function closeSheet(pop){$("bk").classList.remove("on");sh.classList.remove("on");if(isOpen){isOpen=false;if(!pop){S("close");try{if(history.state&&history.state.s)history.back()}catch(e){}}}}
+window.addEventListener("popstate",()=>closeSheet(true));$("bk").onclick=()=>closeSheet();
+let sd=null;
+sh.addEventListener("pointerdown",e=>{if(!e.target.closest(".gr"))return;sh.setPointerCapture(e.pointerId);sd={y:e.clientY,dy:0};sh.style.transition="none"});
+sh.addEventListener("pointermove",e=>{if(!sd)return;sd.dy=Math.max(0,e.clientY-sd.y);sh.style.transform=`perspective(1000px) rotateX(${Math.min(sd.dy/14,14)}deg) translateY(${sd.dy}px)`});
+const se=()=>{if(!sd)return;const d=sd.dy;sd=null;sh.style.transition="";sh.style.transform="";if(d>110)closeSheet()};
+sh.addEventListener("pointerup",se);sh.addEventListener("pointercancel",se);
+function row(i,n){
+  const d=i.details||{},u=iconUrl(i),sb=[];if(d.players!=null)sb.push("онлайн "+fN(d.players));if(d.size)sb.push(d.size+" МБ");if(d.rating)sb.push("★ "+d.rating.toFixed(1));if(!sb.length&&i.date)sb.push(i.date);
+  const kv=[["Версия",i.version],["Размер",d.size?d.size+" МБ":""],["Загрузки",d.downloads?fN(d.downloads):""],["Рейтинг",d.rating?d.rating.toFixed(2):""],["Онлайн сейчас",d.players!=null?fN(d.players):""],["Код версии",d.vercode],["Автор",d.developer||d.author]].filter(c=>c[1]);
+  const H=(i.history||[]).map(h=>`<div class="hs"><b>${esc(h.v)}</b> · ${h.first?"первое наблюдение":"обновление"} · ${fmt(h.at)}${h.d?" · вышло "+esc(h.d):""}</div>`).join("");
+  const ban=i.kind==="steam"&&i.appid?`<img class="bn" loading="lazy" src="https://cdn.akamai.steamstatic.com/steam/apps/${i.appid}/header.jpg" onerror="this.remove()" alt="">`:"";
+  const dt=`<div class="dl"><div class="wd"><span>Последняя обнова</span><b>${esc(i.date||"—")}${i.date&&dAgo(i.date)?" · "+dAgo(i.date):""}</b></div><div class="wd"><span>Следующая</span><b>${esc(nextTxt(i))}</b></div></div>`;
+  return `<div class="it" id="i${n}"><button class="ih ${u?"":"ni"}" data-n="${n}">${u?`<div class="ic" style="--c:${esc(i.color||"#3a3f55")}"><img loading="lazy" src="${esc(safe(u))}" onerror="this.parentNode.remove()" alt=""></div>`:""}<div><div class="nm">${esc(i.name)}${isNew(i)?'<span class="seal">新</span>':""}</div><div class="sb">${esc(sb.join(" · "))}</div></div><div class="vr">${esc(i.version)}</div></button>
+  <div class="bd"><div><div class="bi">${ban}${dt}<div class="dl">${kv.map(c=>`<div><span>${c[0]}</span><b>${esc(c[1])}</b></div>`).join("")}</div>${d.snippet?`<div class="sn">${esc(d.snippet)}</div>`:""}${i.error?`<div class="er">Не удалось обновить: ${esc(i.error)}</div>`:""}${H?`<div class="cap" style="margin:8px 0 2px">История</div>${H}`:""}<div style="margin-top:10px">${i.url?`<a href="${esc(safe(i.url))}" class="tx">Открыть ↗</a>`:""}<button class="tx" data-r="${n}">Прочитано</button></div></div></div></div></div>`}
+function folder(id){const g=G.find(x=>x.id===id),M=members(g);openSheet(`<div class="cap">Каталог · ${M.length}</div><h2>${esc(g.n)}</h2>${M.map(p=>row(p[0],p[1])).join("")||'<div class="sn">Данных пока нет, нажми «Проверить».</div>'}`)}
+function phones(id){
+  const P=PH[id],it=D.items.find(x=>x.key==="dev:"+id)||{};
+  const R=P.rows.map(r=>({n:r[0],s:state(r),l:r[2]})),ord={out:0,roll:1,soon:2};
+  const body=q=>{let h="",last="";R.filter(r=>!q||r.n.toLowerCase().includes(q)).sort((a,b)=>ord[a.s]-ord[b.s]).forEach(r=>{if(r.s!==last){last=r.s;h+=`<div class="cap gl">${SL[r.s]}</div>`}h+=`<div class="mr"><div class="mn">${esc(r.n)}<div class="md">${esc(r.l)}</div></div><span class="chip ${r.s}">${SL[r.s]}</span></div>`});return h||'<div class="sn">Ничего не найдено</div>'};
+  const head=ok(it)?(id==="iphone"?"Последняя версия: "+it.version:"Свежее: "+it.version):"";
+  openSheet(`<div class="cap">${esc(P.t)} · ${R.length} моделей</div><h2>${esc(P.os)}</h2><div class="dl" style="margin-top:10px"><div class="wd"><span>Последняя обнова</span><b>${esc(P.last)}</b></div><div class="wd"><span>Следующая</span><b>${esc(P.next)}</b></div></div><div class="sn">${esc(head)}${it.url?` <a class="tx" href="${esc(safe(it.url))}">читать ↗</a>`:""}<br><span style="color:var(--mid)">Только модели, которые поддерживают последнюю версию. Источник: ${esc(P.src)}.</span></div><input class="q" id="q" placeholder="Найти модель" autocomplete="off"><div id="ml">${body("")}</div>`);
+  $("q").oninput=e=>{$("ml").innerHTML=body(e.target.value.trim().toLowerCase())};
+}
+function other(id){const it=D.items.find(x=>x.key==="dev:"+id)||{};openSheet(`<div class="cap">Система</div><h2>${esc((it.name||id).split(" · ")[1]||id)}</h2><div class="dl" style="margin-top:10px"><div class="wd"><span>Последняя новость</span><b>${ok(it)?esc(it.version)+(it.date?" · "+esc(it.date):""):"нажми «Проверить»"}</b></div><div class="wd"><span>Следующая</span><b>дата не объявлена</b></div></div>${it.url?`<a class="tx" href="${esc(safe(it.url))}">читать ↗</a>`:""}<div class="sn" style="color:var(--mid);margin-top:10px">Список моделей для этой системы пока не добавлен.</div>`)}
+/* ---------- render ---------- */
+function tiles(){
+  const T=new Date(2026,11,29),dd=Math.ceil((T-Date.now())/DAY),L=D.items.filter(x=>x.kind==="device");
+  if(!L.length){$("os").innerHTML='<div class="sn">Нажми «Проверить», и здесь появятся системы.</div>';return}
+  $("os").innerHTML=L.map((x,n)=>{
+    const id=x.key.slice(4),pr=x.name.split(" · "),eol=id==="iphone"||id==="android",o=ok(x);
+    let big=eol?(o?x.version:"—"):"→",line=o?(eol?(x.date?"вышла "+x.date:""):x.version):"нет данных";
+    if(id==="realme"){big=os?"OK":dd>0?dd+" дн.":"окно";}
+    if(PH[id])line="посл.: "+PH[id].last.split(" · ")[0]+" · "+PH[id].rows.length+" моделей";
+    return `<button class="t t${n%4}" data-tilt data-d="${id}"><span class="cap">${esc(pr[0])}</span><h3>${esc(pr[1]||pr[0])}</h3><div class="v">${esc(big)}</div><p>${esc(line)}</p></button>`}).join("");
+}
+function folders(){
+  $("fg").innerHTML=G.map((g,i)=>{const M=members(g),nw=M.filter(p=>isNew(p[0])).length,ic=M.map(p=>p[0]).filter(x=>iconUrl(x)).slice(0,3);
+    return `<button class="fd" data-tilt data-g="${g.id}"><span class="num">${p2(i+1)}</span><div class="fi">${ic.map(x=>`<i style="--c:${esc(x.color||"#3a3f55")}"><img loading="lazy" src="${esc(safe(iconUrl(x)))}" onerror="this.parentNode.remove()" alt=""></i>`).join("")}</div><div class="fn">${esc(g.n)}</div><div class="fc">${M.length} шт.${nw?` · <b>${nw} нов.</b>`:""}</div></button>`}).join("");
+}
+const MON=["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+function cal(){
+  const E=[],now=Date.now();
+  if(!os)E.push({t:new Date(2026,11,29).getTime(),n:"ColorOS 17 · realme 14 5G",s:"глобальный план, в России может быть позже",k:"план"});
+  D.items.forEach(i=>{if(i.kind==="device"||!ok(i))return;const x=nextEst(i);if(x&&x.t>now)E.push({t:x.t,n:i.name,s:"обычно раз в "+x.gap+" дн.",k:"оценка"})});
+  E.sort((a,b)=>a.t-b.t);
+  $("cal").innerHTML=E.slice(0,6).map(e=>{const d=new Date(e.t),n=Math.max(0,Math.ceil((e.t-now)/DAY));return `<div class="cal"><div class="dd">${p2(d.getDate())}<small>${MON[d.getMonth()]}</small></div><div><div class="nm" style="font-size:15px">${esc(e.n)}</div><div class="sb">${esc(e.s)} · через ${n} дн.</div></div><span class="chip ${e.k==="план"?"roll":""}">${e.k}</span></div>`}).join("")+'<div class="sn" style="color:var(--mid);margin-top:10px">У Samsung (One UI 9.5) и Apple (iOS 27.x) официальной даты следующей версии нет, поэтому её здесь нет. Оценки приложений считаются по истории выходов.</div>';
+}
+function feed(){const E=[];D.items.forEach(i=>(i.history||[]).forEach(h=>{if(!h.first)E.push([i,h])}));E.sort((a,b)=>b[1].at-a[1].at);
+  $("feed").innerHTML=E.slice(0,10).map(([i,h])=>`<div class="fe"><b>${esc(i.name)}</b><em>${esc(h.v)}</em><span>${ago(h.at)}</span></div>`).join("")||'<div class="sn">Изменений пока не было. Лента заполнится, когда что-то обновится.</div>'}
+function render(){
+  tiles();folders();cal();feed();
+  const tot=D.items.filter(x=>x.kind!=="device"&&ok(x));$("a").textContent=tot.length;$("b").textContent=tot.filter(isNew).length;
+  if(D.updated){const m=Math.round((Date.now()-D.updated)/6e4);$("c").textContent=m<1?"сейчас":m<60?m+" мин":Math.floor(m/60)+" ч"}
+  $("snd").textContent=snd?"звук":"тихо";
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-g]");if(g){folder(g.dataset.g);return}
+  const t=e.target.closest("[data-d]");if(t){const id=t.dataset.d;PH[id]?phones(id):other(id);return}
+  const h=e.target.closest(".ih");if(h){S("tap");$("i"+h.dataset.n).classList.toggle("open");return}
+  const r=e.target.closest("[data-r]");if(r){const i=D.items[+r.dataset.r];RD[i.key]=i.version;localStorage.setItem("rd",JSON.stringify(RD));S("ok");r.textContent="Отмечено ✓";folders();$("b").textContent=D.items.filter(x=>x.kind!=="device"&&ok(x)&&isNew(x)).length}
+});
+/* ---------- 3D: spring tilt + glare ---------- */
+const SP=new Map();let sraf=0;
+function spring(el,tx,ty){let s=SP.get(el);if(!s){s={x:0,y:0,vx:0,vy:0}}s.tx=tx;s.ty=ty;SP.set(el,s);if(!sraf)sraf=requestAnimationFrame(stepS)}
+function stepS(){let act=false;SP.forEach((s,el)=>{s.vx=(s.vx+(s.tx-s.x)*.15)*.74;s.vy=(s.vy+(s.ty-s.y)*.15)*.74;s.x+=s.vx;s.y+=s.vy;el.style.setProperty("--rx",s.x.toFixed(2)+"deg");el.style.setProperty("--ry",s.y.toFixed(2)+"deg");if(Math.abs(s.vx)+Math.abs(s.vy)+Math.abs(s.tx-s.x)+Math.abs(s.ty-s.y)>.03)act=true;else SP.delete(el)});sraf=act?requestAnimationFrame(stepS):0}
+let tl=null;
+document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest("[data-tilt]");if(tl&&tl!==el){spring(tl,0,0);tl.style.setProperty("--ga","0")}tl=el;if(!el)return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;spring(el,-(py-.5)*22,(px-.5)*22);el.style.setProperty("--gx",(px*100).toFixed(0)+"%");el.style.setProperty("--gy",(py*100).toFixed(0)+"%");el.style.setProperty("--ga",".75")},{passive:true});
+["pointerup","pointercancel"].forEach(v=>document.addEventListener(v,()=>{if(tl){spring(tl,0,0);tl.style.setProperty("--ga","0");tl=null}},{passive:true}));
+/* hero parallax: gyro or finger */
+const hero=$("hero");let tx=0,ty=0,cx=0,cy=0,raf=0;
+function loop(){cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;hero.style.setProperty("--px",cx.toFixed(2));hero.style.setProperty("--py",cy.toFixed(2));raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.01)?requestAnimationFrame(loop):0}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+window.addEventListener("deviceorientation",e=>{if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,((e.beta||0)-50)/25));kick()},{passive:true});
+hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;kick()},{passive:true});
+document.addEventListener("visibilitychange",()=>document.body.classList.toggle("pause",document.hidden));
+/* 4th dimension: time of day */
+function tod(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,night=h<6||h>=19;hero.dataset.n=manual!==null?manual:(night?"1":"0");const a=Math.sin(Math.PI*Math.max(0,Math.min(1,(h-6)/13)));$("dg").style.top=(66-a*32)+"px"}
+tod();setInterval(tod,6e5);
+/* ---------- draggable sun + easter eggs ---------- */
+const dg=$("dg");let dd=null,ox=0,oy=0,vx=0,vy=0,sr=0,moved=0,lastN=-9,st=0,stt=0;
+dg.addEventListener("pointerdown",e=>{dg.setPointerCapture(e.pointerId);dd={x:e.clientX-ox,y:e.clientY-oy};moved=0;cancelAnimationFrame(sr);sr=0;S("tap")});
+dg.addEventListener("pointermove",e=>{if(!dd)return;ox=Math.max(-120,Math.min(40,e.clientX-dd.x));oy=Math.max(-30,Math.min(110,e.clientY-dd.y));moved=Math.max(moved,Math.abs(ox)+Math.abs(oy));dg.style.transform=`translate3d(${ox}px,${oy}px,0)`;const n=Math.round((oy-ox)/26);if(n!==lastN){lastN=n;S("drag",n)}});
+function rel(){if(!dd)return;dd=null;if(moved<8){tapSun();return}S("ok");const f=()=>{vx=(vx-ox*.1)*.8;vy=(vy-oy*.1)*.8;ox+=vx;oy+=vy;dg.style.transform=`translate3d(${ox}px,${oy}px,0)`;if(Math.abs(vx)+Math.abs(vy)+Math.abs(ox)+Math.abs(oy)>.3)sr=requestAnimationFrame(f);else{dg.style.transform="";ox=oy=0;sr=0}};sr=requestAnimationFrame(f)}
+dg.addEventListener("pointerup",rel);dg.addEventListener("pointercancel",rel);
+function tapSun(){st++;clearTimeout(stt);stt=setTimeout(()=>st=0,1600);if(st>=5){st=0;manual=hero.dataset.n==="1"?"0":"1";tod();S("news");toast(manual==="1"?"月夜 · лунная ночь":"日の出 · рассвет")}}
+let kt=0,kto=0,cat=false;$("kj").addEventListener("click",()=>{kt++;clearTimeout(kto);kto=setTimeout(()=>kt=0,1200);S("tap");if(kt>=3){kt=0;cat=!cat;$("kj").textContent=cat?"猫":"更新";S("ok");toast(cat?"にゃー":"更新")}});
+function petals(){S("news");toast("桜 · сакура");for(let i=0;i<18;i++){const p=document.createElement("i");p.className="pt";p.style.cssText=`left:${Math.random()*100}vw;--dx:${(Math.random()*160-80).toFixed(0)}px;animation-duration:${(4+Math.random()*3).toFixed(1)}s;animation-delay:${(Math.random()*1.2).toFixed(2)}s;transform:scale(${(.7+Math.random()*.8).toFixed(2)})`;document.body.appendChild(p);setTimeout(()=>p.remove(),8500)}}
+let tt=0,ttt=0;$("ttl").addEventListener("click",()=>{tt++;clearTimeout(ttt);ttt=setTimeout(()=>tt=0,1800);if(tt>=7){tt=0;petals()}});
+let sk=0,skt=0;window.addEventListener("devicemotion",e=>{const a=e.accelerationIncludingGravity;if(!a)return;if(Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z)>38){const n=Date.now();sk=n-skt<900?sk+1:1;skt=n;if(sk>=3){sk=0;petals()}}},{passive:true});
+const hk=$("hk");let hp=0;hk.addEventListener("pointerdown",()=>{hp=setTimeout(()=>{hk.style.transform="rotate(355deg) scale(1.18)";S("gong");toast("作 · sandale0");setTimeout(()=>hk.style.transform="",1000)},600)});["pointerup","pointerleave","pointercancel"].forEach(v=>hk.addEventListener(v,()=>clearTimeout(hp)));
+/* ---------- controls + data ---------- */
+$("snd").onclick=()=>{snd=!snd;localStorage.setItem("snd",snd?"1":"0");render();S("ok")};
+$("th").onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme==="dark";d.setAttribute("data-theme",dark?"light":"dark");S("tap")};
+function load(){
+  busy=false;$("go").disabled=false;$("go").textContent="Проверить";
+  let raw="{}";try{raw=window.Android?Android.getData():"{}"}catch(e){}
+  let d={};try{d=JSON.parse(raw)}catch(e){}
+  if(!d.items){tiles();folders();cal();feed();return d}
+  if(raw===sig0)return d;sig0=raw;
+  D=d;render();
+  const sg=D.items.filter(isNew).map(i=>i.key+i.version).join("|");
+  if(prev!==null&&sg!==prev)S("news");prev=sg;return d;
+}
+window.onData=load;
+function check(){if(busy||!window.Android)return;busy=true;$("go").disabled=true;$("go").textContent="Проверяю…";Android.checkNow()}
+$("go").onclick=check;
+const d0=load();if(!d0.items||Date.now()-d0.updated>30*60000)check();
+</script></body></html>
