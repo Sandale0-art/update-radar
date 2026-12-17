@@ -1,0 +1,124 @@
+{
+ "interval_hours": 2,
+ "apps": [
+  {
+   "name": "Telegram",
+   "icon": "✈️",
+   "package": "org.telegram.messenger"
+  },
+  {
+   "name": "Discord",
+   "icon": "🎧",
+   "package": "com.discord"
+  },
+  {
+   "name": "TikTok",
+   "icon": "🎵",
+   "package": "com.zhiliaoapp.musically"
+  },
+  {
+   "name": "Instagram",
+   "icon": "📷",
+   "package": "com.instagram.android"
+  },
+  {
+   "name": "Reddit",
+   "icon": "🤖",
+   "package": "com.reddit.frontpage"
+  },
+  {
+   "name": "Minecraft",
+   "icon": "⛏️",
+   "package": "com.mojang.minecraftpe"
+  },
+  {
+   "name": "Genshin Impact",
+   "icon": "🌀",
+   "package": "com.miHoYo.GenshinImpact"
+  },
+  {
+   "name": "Steam",
+   "icon": "♨️",
+   "package": "com.valvesoftware.android.steam.community"
+  },
+  {
+   "name": "Zedge (обои)",
+   "icon": "🖼️",
+   "package": "net.zedge.android"
+  },
+  {
+   "name": "Backdrops (обои)",
+   "icon": "🌄",
+   "package": "com.backdrops.wallpapers"
+  }
+ ],
+ "steam": [
+  {
+   "name": "Counter-Strike 2",
+   "icon": "🔫",
+   "appid": 730
+  },
+  {
+   "name": "Dota 2",
+   "icon": "🛡️",
+   "appid": 570
+  },
+  {
+   "name": "PUBG",
+   "icon": "🪖",
+   "appid": 578080
+  },
+  {
+   "name": "Apex Legends",
+   "icon": "🦅",
+   "appid": 1172470
+  },
+  {
+   "name": "Rust",
+   "icon": "🪓",
+   "appid": 252490
+  },
+  {
+   "name": "GTA V",
+   "icon": "🚗",
+   "appid": 271590
+  },
+  {
+   "name": "Marvel Rivals",
+   "icon": "🦸",
+   "appid": 2767030
+  },
+  {
+   "name": "Deadlock",
+   "icon": "🔒",
+   "appid": 1422450
+  },
+  {
+   "name": "Baldur's Gate 3",
+   "icon": "🐉",
+   "appid": 1086940
+  },
+  {
+   "name": "Cyberpunk 2077",
+   "icon": "🌃",
+   "appid": 1091500
+  }
+ ],
+ "github": [
+  {
+   "name": "OBS Studio",
+   "icon": "🎥",
+   "repo": "obsproject/obs-studio"
+  }
+ ],
+ "news": [
+  {
+   "name": "ColorOS 17 · realme 14 5G",
+   "query": "ColorOS 17 realme 14 5G"
+  },
+  {
+   "name": "ColorOS 17 · Россия",
+   "query": "ColorOS 17 realme Россия обновление"
+  }
+ ]
+}

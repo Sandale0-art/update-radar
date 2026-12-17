@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Апдейт-радар</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--glass:rgba(40,44,60,.5);--edge:rgba(255,255,255,.14);--tx:#f4f5f9;--sub:#a0a6b8;--acc:#0a84ff;--warn:#ff9f0a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%}
+body{font-family:-apple-system,"SF Pro Text",Roboto,Arial,sans-serif;color:var(--tx);background:linear-gradient(160deg,#0b1226,#1c0f33 55%,#2a1420);background-attachment:fixed;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;z-index:0}
+.b1{width:260px;height:260px;background:#0a84ff;top:-60px;left:-70px}.b2{width:300px;height:300px;background:#bf5af2;bottom:8%;right:-110px}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:30px;margin:6px 4px 2px;letter-spacing:-.5px}.lead{margin:0 4px 16px;color:var(--sub);font-size:14px}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:16px;margin-bottom:14px;-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 8px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}
+.cap{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;font-weight:600;margin-bottom:6px}
+.big{font-size:34px;font-weight:700;letter-spacing:-1px}.sub{font-size:13px;color:var(--sub)}
+.btn{border:0;border-radius:14px;padding:9px 13px;font:600 14px inherit;font-family:inherit;color:#fff;background:var(--acc);text-decoration:none;display:inline-block}
+.btn.g{background:rgba(120,130,160,.25)}.btn:active{transform:scale(.96)}
+.app{padding:10px 0;border-top:1px solid var(--edge)}.app:first-of-type{border-top:0}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(120,130,160,.22);flex:none}
+.nm{font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(10,132,255,.25);color:#6cb4ff}
+.err{color:var(--warn)}a{color:#6cb4ff;text-decoration:none}
+.news{padding:7px 0;border-top:1px solid var(--edge);font-size:14px}.news:first-of-type{border-top:0}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+<h1>Апдейт-радар</h1>
+<p class="lead" id="lead">realme 14 5G · приложения · Steam · ColorOS 17</p>
+<section class="card"><div class="row"><div class="grow"><div class="cap">ColorOS 17 · realme 14 5G</div><div class="big" id="osCd">—</div><div class="sub">глобальный план: 29 декабря 2026</div></div><button class="btn g" id="snd">🔔</button></div></section>
+<div id="msg" class="card sub" style="display:none"></div>
+<div id="out"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="re">Обновить</button></div>
+<p class="sub" style="text-align:center;margin-top:12px">Фоновая проверка идёт сама раз в пару часов и шлёт уведомление.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"#";
+let snd=localStorage.getItem("snd")!=="0",ctx=null,prev=null,busy=false;
+function tone(fr){if(!snd)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();fr.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.13;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.45)})}catch(e){}}
+$("snd").textContent=snd?"🔔":"🔕";
+$("snd").onclick=()=>{snd=!snd;localStorage.setItem("snd",snd?"1":"0");$("snd").textContent=snd?"🔔":"🔕";tone([660,880])};
+document.addEventListener("click",e=>{if(e.target.closest(".btn"))tone([880])});
+const G={app:"Приложения",steam:"Игры Steam",github:"Программы"};
+function render(d){
+  $("lead").textContent="Проверено "+new Date(d.updated).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  let h="";
+  for(const k of ["app","steam","github"]){
+    const L=d.items.filter(i=>i.kind===k);if(!L.length)continue;
+    h+=`<section class="card"><div class="cap">${G[k]}</div>`+L.map(i=>`<div class="app row"><div class="ic">${esc(i.icon)}</div><div class="grow"><div class="nm">${esc(i.name)}${i.fresh?'<span class="pill">новое</span>':""}</div><div class="sub ${i.error?"err":""}">${esc(i.version)}${i.date?" · "+esc(i.date):""}</div></div>${i.url?`<a class="btn g" href="${esc(safe(i.url))}">↗</a>`:""}</div>`).join("")+`</section>`;
+  }
+  for(const n of d.news||[]){
+    h+=`<section class="card"><div class="cap">${esc(n.name)}${n.newCount?` <span class="pill">+${n.newCount}</span>`:""}</div>`+(n.items.length?n.items.map(x=>`<div class="news"><a href="${esc(safe(x.link))}">${esc(x.title)}</a><div class="sub">${esc(x.date)}</div></div>`).join(""):'<div class="sub">пока ничего</div>')+`</section>`;
+  }
+  $("out").innerHTML=h;
+  const sig=d.items.filter(i=>i.fresh).map(i=>i.key+i.version).join("|")+(d.news||[]).map(n=>n.newCount).join(",");
+  if(prev!==null&&sig!==prev)tone([784,988,1175]);prev=sig;
+}
+function load(){
+  busy=false;$("re").textContent="Обновить";
+  let d={};try{d=JSON.parse(window.Android?Android.getData():"{}")}catch(e){}
+  if(!d.items){$("msg").style.display="block";$("msg").textContent="Данных пока нет, нажми «Обновить».";return false}
+  $("msg").style.display="none";render(d);return d;
+}
+window.onData=load;
+function check(){if(busy||!window.Android)return;busy=true;$("re").textContent="Проверяю…";Android.checkNow()}
+$("re").onclick=check;
+const d0=load();
+if(!d0||Date.now()-d0.updated>30*60000)check();
+const dd=Math.ceil((new Date(2026,11,29)-Date.now())/864e5);$("osCd").textContent=dd>0?dd+" дн.":"Окно открыто";
+</script></body></html>
