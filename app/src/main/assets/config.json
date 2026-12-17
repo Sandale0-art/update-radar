@@ -1,0 +1,97 @@
+{
+ "interval_hours": 2,
+ "apps": [
+  {
+   "name": "Telegram",
+   "package": "org.telegram.messenger",
+   "color": "#229ED9"
+  },
+  {
+   "name": "Discord",
+   "package": "com.discord",
+   "color": "#5865F2"
+  },
+  {
+   "name": "TikTok",
+   "package": "com.zhiliaoapp.musically",
+   "color": "#FE2C55"
+  },
+  {
+   "name": "Minecraft",
+   "package": "com.mojang.minecraftpe",
+   "color": "#5B8731"
+  },
+  {
+   "name": "Genshin Impact",
+   "package": "com.miHoYo.GenshinImpact",
+   "color": "#4C7DD9"
+  },
+  {
+   "name": "Steam",
+   "package": "com.valvesoftware.android.steam.community",
+   "color": "#1B6FA8"
+  }
+ ],
+ "steam": [
+  {
+   "name": "Counter-Strike 2",
+   "appid": 730,
+   "color": "#F0A030"
+  },
+  {
+   "name": "Dota 2",
+   "appid": 570,
+   "color": "#B3261E"
+  },
+  {
+   "name": "Rust",
+   "appid": 252490,
+   "color": "#C4541A"
+  },
+  {
+   "name": "GTA V",
+   "appid": 271590,
+   "color": "#3E9B4F"
+  },
+  {
+   "name": "Deadlock",
+   "appid": 1422450,
+   "color": "#8E5BD9"
+  }
+ ],
+ "github": [
+  {
+   "name": "OBS Studio",
+   "repo": "obsproject/obs-studio",
+   "color": "#302E31"
+  },
+  {
+   "name": "Termux",
+   "repo": "termux/termux-app",
+   "color": "#2E7D32"
+  }
+ ],
+ "devices": [
+  {
+   "id": "realme",
+   "name": "realme 14 5G · ColorOS 17",
+   "color": "#E3B800",
+   "type": "news",
+   "query": "ColorOS 17 realme 14 5G обновление"
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung Galaxy · One UI",
+   "color": "#1428A0",
+   "type": "news",
+   "query": "Samsung One UI стабильное обновление Galaxy"
+  },
+  {
+   "id": "iphone",
+   "name": "iPhone · iOS",
+   "color": "#4a4a4a",
+   "type": "eol",
+   "product": "ios"
+  }
+ ]
+}
