@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light"><head><meta charset="utf-8"><title>Radar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EFE8;--ink:#14130F;--mid:#7A766C;--line:#CFC9BC;--soft:#E7E2D6;--red:#D8432B;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14130F;--ink:#F2EFE8;--mid:#9B968A;--line:#3b3832;--soft:#201e19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14130F;--ink:#F2EFE8;--mid:#9B968A;--line:#3b3832;--soft:#201e19;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:18px 20px 80px}
+.cap{font:500 10.5px Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.top{display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.hero{position:relative;height:272px;border-bottom:1px solid var(--ink);overflow:hidden}
+.pz{position:absolute;inset:0;transform:translate3d(calc(var(--px,0)*var(--k)*1px),calc(var(--py,0)*var(--k)*1px),0);will-change:transform;pointer-events:none}
+.sun{position:absolute;right:30px;top:40px;width:128px;height:128px;border-radius:50%;background:var(--red);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both,br 7s 1.6s ease-in-out infinite}
+@keyframes rise{from{transform:translateY(90px);opacity:0}}@keyframes br{50%{transform:scale(1.035)}}
+.kj{position:absolute;left:-4px;top:16px;font:700 118px/1 "Shippori Mincho B1",serif;letter-spacing:-.04em;mix-blend-mode:multiply;color:var(--ink);animation:fi 1s .1s both}
+[data-theme="dark"] .kj{mix-blend-mode:screen}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+.vt{position:absolute;right:0;top:14px;writing-mode:vertical-rl;font:500 11px "Zen Kaku Gothic New",sans-serif;letter-spacing:.35em;color:var(--mid);animation:fi 1s .5s both}
+.ttl{position:absolute;left:0;top:140px;animation:fi 1s .3s both}
+.ttl b{display:block;font:600 30px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ttl span{font-size:12.5px;color:var(--mid)}
+.s{position:absolute;left:0;right:0;background:var(--ink);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:0 100%;mask-position:0 100%}
+.s1{bottom:0;height:64px;-webkit-mask-size:400px 64px;mask-size:400px 64px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64'%3E%3Cpath fill-rule='evenodd' d='M0%2C24h52v40h-52z M16%2C32h4v4h-4z M26%2C32h4v4h-4z M36%2C32h4v4h-4z M16%2C43h4v4h-4z M26%2C43h4v4h-4z M6%2C54h4v4h-4z M26%2C54h4v4h-4z M36%2C54h4v4h-4z M52%2C6h40v58h-40z M58%2C14h4v4h-4z M68%2C14h4v4h-4z M58%2C25h4v4h-4z M68%2C25h4v4h-4z M78%2C25h4v4h-4z M58%2C36h4v4h-4z M68%2C36h4v4h-4z M78%2C36h4v4h-4z M58%2C47h4v4h-4z M68%2C47h4v4h-4z M78%2C47h4v4h-4z M92%2C34h64v30h-64z M98%2C42h4v4h-4z M108%2C42h4v4h-4z M118%2C42h4v4h-4z M128%2C42h4v4h-4z M138%2C42h4v4h-4z M108%2C53h4v4h-4z M118%2C53h4v4h-4z M128%2C53h4v4h-4z M138%2C53h4v4h-4z M156%2C12h48v52h-48z M182%2C20h4v4h-4z M162%2C31h4v4h-4z M172%2C31h4v4h-4z M192%2C31h4v4h-4z M162%2C42h4v4h-4z M172%2C42h4v4h-4z M182%2C42h4v4h-4z M162%2C53h4v4h-4z M182%2C53h4v4h-4z M192%2C53h4v4h-4z M204%2C28h56v36h-56z M210%2C36h4v4h-4z M220%2C36h4v4h-4z M230%2C36h4v4h-4z M210%2C47h4v4h-4z M220%2C47h4v4h-4z M230%2C47h4v4h-4z M240%2C47h4v4h-4z M250%2C47h4v4h-4z M260%2C4h44v60h-44z M286%2C12h4v4h-4z M266%2C23h4v4h-4z M276%2C23h4v4h-4z M286%2C23h4v4h-4z M266%2C34h4v4h-4z M276%2C34h4v4h-4z M286%2C34h4v4h-4z M266%2C45h4v4h-4z M286%2C45h4v4h-4z M266%2C56h4v4h-4z M276%2C56h4v4h-4z M304%2C30h60v34h-60z M310%2C38h4v4h-4z M320%2C38h4v4h-4z M330%2C38h4v4h-4z M320%2C49h4v4h-4z M330%2C49h4v4h-4z M340%2C49h4v4h-4z M364%2C16h36v48h-36z M380%2C24h4v4h-4z M390%2C24h4v4h-4z M370%2C35h4v4h-4z M380%2C35h4v4h-4z M390%2C35h4v4h-4z M370%2C46h4v4h-4z M380%2C46h4v4h-4z M390%2C46h4v4h-4z M370%2C57h4v4h-4z M380%2C57h4v4h-4z M390%2C57h4v4h-4z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64'%3E%3Cpath fill-rule='evenodd' d='M0%2C24h52v40h-52z M16%2C32h4v4h-4z M26%2C32h4v4h-4z M36%2C32h4v4h-4z M16%2C43h4v4h-4z M26%2C43h4v4h-4z M6%2C54h4v4h-4z M26%2C54h4v4h-4z M36%2C54h4v4h-4z M52%2C6h40v58h-40z M58%2C14h4v4h-4z M68%2C14h4v4h-4z M58%2C25h4v4h-4z M68%2C25h4v4h-4z M78%2C25h4v4h-4z M58%2C36h4v4h-4z M68%2C36h4v4h-4z M78%2C36h4v4h-4z M58%2C47h4v4h-4z M68%2C47h4v4h-4z M78%2C47h4v4h-4z M92%2C34h64v30h-64z M98%2C42h4v4h-4z M108%2C42h4v4h-4z M118%2C42h4v4h-4z M128%2C42h4v4h-4z M138%2C42h4v4h-4z M108%2C53h4v4h-4z M118%2C53h4v4h-4z M128%2C53h4v4h-4z M138%2C53h4v4h-4z M156%2C12h48v52h-48z M182%2C20h4v4h-4z M162%2C31h4v4h-4z M172%2C31h4v4h-4z M192%2C31h4v4h-4z M162%2C42h4v4h-4z M172%2C42h4v4h-4z M182%2C42h4v4h-4z M162%2C53h4v4h-4z M182%2C53h4v4h-4z M192%2C53h4v4h-4z M204%2C28h56v36h-56z M210%2C36h4v4h-4z M220%2C36h4v4h-4z M230%2C36h4v4h-4z M210%2C47h4v4h-4z M220%2C47h4v4h-4z M230%2C47h4v4h-4z M240%2C47h4v4h-4z M250%2C47h4v4h-4z M260%2C4h44v60h-44z M286%2C12h4v4h-4z M266%2C23h4v4h-4z M276%2C23h4v4h-4z M286%2C23h4v4h-4z M266%2C34h4v4h-4z M276%2C34h4v4h-4z M286%2C34h4v4h-4z M266%2C45h4v4h-4z M286%2C45h4v4h-4z M266%2C56h4v4h-4z M276%2C56h4v4h-4z M304%2C30h60v34h-60z M310%2C38h4v4h-4z M320%2C38h4v4h-4z M330%2C38h4v4h-4z M320%2C49h4v4h-4z M330%2C49h4v4h-4z M340%2C49h4v4h-4z M364%2C16h36v48h-36z M380%2C24h4v4h-4z M390%2C24h4v4h-4z M370%2C35h4v4h-4z M380%2C35h4v4h-4z M390%2C35h4v4h-4z M370%2C46h4v4h-4z M380%2C46h4v4h-4z M390%2C46h4v4h-4z M370%2C57h4v4h-4z M380%2C57h4v4h-4z M390%2C57h4v4h-4z'/%3E%3C/svg%3E");animation:dr 40s linear infinite}
+.s2{bottom:64px;height:110px;opacity:.16;-webkit-mask-size:400px 110px;mask-size:400px 110px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 110'%3E%3Cpath fill-rule='evenodd' d='M0%2C50h34v60h-34z M16%2C36h2v14h-2z M34%2C22h26v88h-26z M46%2C8h2v14h-2z M60%2C60h40v50h-40z M100%2C36h30v74h-30z M114%2C22h2v14h-2z M130%2C14h44v96h-44z M174%2C52h28v58h-28z M187%2C38h2v14h-2z M202%2C30h36v80h-36z M219%2C16h2v14h-2z M238%2C66h32v44h-32z M270%2C40h40v70h-40z M289%2C26h2v14h-2z M310%2C20h30v90h-30z M324%2C6h2v14h-2z M340%2C54h36v56h-36z M357%2C40h2v14h-2z M376%2C44h44v66h-44z M397%2C30h2v14h-2z M420%2C26h34v84h-34z M436%2C12h2v14h-2z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 110'%3E%3Cpath fill-rule='evenodd' d='M0%2C50h34v60h-34z M16%2C36h2v14h-2z M34%2C22h26v88h-26z M46%2C8h2v14h-2z M60%2C60h40v50h-40z M100%2C36h30v74h-30z M114%2C22h2v14h-2z M130%2C14h44v96h-44z M174%2C52h28v58h-28z M187%2C38h2v14h-2z M202%2C30h36v80h-36z M219%2C16h2v14h-2z M238%2C66h32v44h-32z M270%2C40h40v70h-40z M289%2C26h2v14h-2z M310%2C20h30v90h-30z M324%2C6h2v14h-2z M340%2C54h36v56h-36z M357%2C40h2v14h-2z M376%2C44h44v66h-44z M397%2C30h2v14h-2z M420%2C26h34v84h-34z M436%2C12h2v14h-2z'/%3E%3C/svg%3E");animation:dr 90s linear infinite}
+@keyframes dr{to{-webkit-mask-position-x:-400px;mask-position-x:-400px}}
+.pause *{animation-play-state:paused!important}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.sc div{padding:14px 0 14px 14px;border-left:1px solid var(--line)}.sc div:first-child{padding-left:0;border-left:0}
+.sc b{display:block;font:500 34px/1.1 Barlow,sans-serif;letter-spacing:-.02em}
+.ctl{display:flex;align-items:center;gap:18px;margin:18px 0 6px}
+.go{font:600 13px Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--bg);border:0;border-radius:2px;padding:14px 20px;cursor:pointer}
+.go:active{transform:translateY(2px)}.go[disabled]{opacity:.5}
+.tx{font:500 12.5px "Zen Kaku Gothic New",sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:0;cursor:pointer}
+.st{font-size:12.5px;color:var(--mid);margin:6px 0 0}
+.sec{display:flex;align-items:baseline;gap:10px;margin:36px 0 6px}
+.sec i{font:500 12px Barlow,sans-serif;color:var(--red);font-style:normal}
+.sec b{font:700 23px "Shippori Mincho B1",serif}
+.sec:after{content:"";flex:1;height:1px;background:var(--ink);transform:translateY(-4px)}
+.os{display:flex;gap:10px;overflow-x:auto;margin:10px -20px 0;padding:0 20px 10px;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:900px}.os::-webkit-scrollbar{display:none}
+.t,.fd{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.t{flex:0 0 150px;height:200px;scroll-snap-align:start;padding:13px;display:flex;flex-direction:column;border:1px solid var(--ink);border-radius:3px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:5px 6px 0 var(--line)}
+.t0{background:var(--ink);color:var(--bg)}.t1{background:var(--bg)}.t2{background:var(--red);color:#fff;border-color:var(--red)}.t3{background:var(--soft)}
+.t .cap{color:inherit;opacity:.65}
+.t h3{font:700 22px/1.15 "Shippori Mincho B1",serif;margin:6px 0 0}
+.t .v{margin-top:auto;font:500 36px/1 Barlow,sans-serif;letter-spacing:-.03em}
+.t p{margin:6px 0 0;font-size:11.5px;line-height:1.4;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;perspective:900px}
+.fd{position:relative;height:170px;padding:12px;border:1px solid var(--ink);border-radius:3px;background:var(--soft);text-align:left;font:inherit;color:var(--ink);cursor:pointer;transform-style:preserve-3d;box-shadow:5px 6px 0 var(--line);animation:fl 6s ease-in-out infinite}
+.fd:nth-child(2n){animation-delay:-3s}.fd:nth-child(3n){animation-delay:-1.5s}
+@keyframes fl{50%{translate:0 -4px}}
+.fi{position:absolute;right:12px;top:12px;width:78px;height:70px;transform-style:preserve-3d}
+.fi i{position:absolute;width:40px;height:40px;border-radius:9px;overflow:hidden;background:var(--c);border:1px solid var(--ink);box-shadow:3px 4px 0 rgba(20,19,15,.18)}
+.fi i img{width:100%;height:100%;object-fit:cover;display:block}
+.fi i:nth-child(1){left:0;top:20px;transform:translateZ(8px)}.fi i:nth-child(2){left:20px;top:10px;transform:translateZ(28px)}.fi i:nth-child(3){left:38px;top:0;transform:translateZ(48px)}
+.fn{position:absolute;left:12px;bottom:34px;font:700 22px "Shippori Mincho B1",serif;transform:translateZ(30px)}
+.fc{position:absolute;left:12px;bottom:12px;font:500 11.5px Barlow,sans-serif;color:var(--mid);transform:translateZ(18px)}
+.fc b{color:var(--red);font-weight:600}
+.num{position:absolute;left:12px;top:6px;font:500 11px Barlow,sans-serif;color:var(--mid)}
+.it{border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 66px}
+.ih{display:grid;grid-template-columns:34px 1fr auto;gap:0 12px;align-items:center;width:100%;padding:12px 0;background:none;border:0;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ih.ni{grid-template-columns:1fr auto}
+.ic{position:relative;width:34px;height:34px;border-radius:8px;overflow:hidden;background:var(--c)}
+.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nm{font-weight:500;font-size:16px}
+.sb{font:400 12px Barlow,"Zen Kaku Gothic New",sans-serif;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.vr{font:500 14px Barlow,sans-serif;text-align:right;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seal{display:inline-grid;place-items:center;width:17px;height:17px;background:var(--red);color:#fff;font:700 11px "Shippori Mincho B1",serif;margin-left:7px;vertical-align:2px;border-radius:2px;animation:st .7s .4s both}
+@keyframes st{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
+.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}.it.open .bd{grid-template-rows:1fr}.bd>div{overflow:hidden}
+.bi{padding:2px 0 16px}
+.bn{width:100%;border-radius:4px;margin-bottom:10px;display:block;border:1px solid var(--line)}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 10px}.dl span{display:block;font:500 9.5px Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}.dl b{font:500 15px Barlow,sans-serif}
+.sn{font-size:13px;line-height:1.55;margin:4px 0 10px}
+.hs{font:400 12px Barlow,sans-serif;color:var(--mid);padding:2px 0}.hs b{color:var(--ink);font-weight:500}
+.er{color:var(--red);font-size:12.5px}
+.bi a,.bi .tx{margin-right:16px;color:var(--ink)}
+.bk{position:fixed;inset:0;background:rgba(20,19,15,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}.bk.on{opacity:1;pointer-events:auto}
+.sh{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:88%;overflow-y:auto;background:var(--bg);border:1px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;padding:10px 20px 40px;z-index:21;transform-origin:50% 100%;transform:perspective(1000px) rotateX(26deg) translateY(104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.sh.on{transform:perspective(1000px) rotateX(0) translateY(0)}
+.gr{width:40px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sh h2{font:700 30px/1.1 "Shippori Mincho B1",serif;margin:2px 0 4px}
+.q{width:100%;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);font:400 15px "Zen Kaku Gothic New",sans-serif;padding:10px 0;margin:10px 0 4px;outline:0;border-radius:0}
+.q::placeholder{color:var(--mid)}
+.gl{margin:16px 0 2px}
+.mr{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.mr .mn{flex:1;min-width:0;font-weight:500}.mr .md{font:400 12px Barlow,sans-serif;color:var(--mid)}
+.chip{font:600 10.5px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--mid);color:var(--mid);white-space:nowrap}
+.chip.out{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.roll{border-color:var(--red);color:var(--red)}
+.mine{font:700 10px "Shippori Mincho B1",serif;color:#fff;background:var(--red);padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:1px}
+.ft{margin-top:46px;padding-top:14px;border-top:1px solid var(--ink);font-size:11.5px;color:var(--mid);line-height:1.6}
+.wm{display:flex;align-items:center;gap:12px;margin-top:16px}
+.hk{width:46px;height:46px;border:2px solid var(--red);border-radius:5px;color:var(--red);display:grid;place-items:center;font:700 26px "Shippori Mincho B1",serif;transform:rotate(-5deg);position:relative}
+.hk:after{content:"";position:absolute;inset:3px;border:1px solid var(--red);border-radius:2px;opacity:.5}
+.wm b{display:block;font:600 15px Barlow,sans-serif;letter-spacing:.2em;color:var(--ink)}
+.vw{position:fixed;right:5px;bottom:90px;writing-mode:vertical-rl;font:500 9.5px Barlow,sans-serif;letter-spacing:.35em;color:var(--mid);opacity:.55;pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<div class="top"><span class="cap">Update Radar</span><span class="cap" id="dt"></span></div>
+<div class="hero" id="hero"><div class="pz" style="--k:-7"><div class="kj">更新</div></div><div class="pz" style="--k:12"><div class="sun"></div></div><div class="vt">アップデート・レーダー</div>
+<div class="ttl"><b>Radar</b><span>версии приложений, игр и систем на одном листе</span></div>
+<div class="s s2" style="--k:0"></div><div class="s s1"></div></div>
+<div class="sc"><div><span class="cap">Следим</span><b id="a">0</b></div><div><span class="cap">Новое</span><b id="b">0</b></div><div><span class="cap">Проверка</span><b id="c">—</b></div></div>
+<div class="ctl"><button class="go" id="go">Проверить →</button><button class="tx" id="snd">звук: вкл</button><button class="tx" id="th">тема</button></div>
+<p class="st" id="st">Фоновая проверка идёт сама раз в пару часов и присылает уведомление.</p>
+<div class="sec"><i>01</i><b>システム</b><span class="cap">Системы · нажми на телефон</span></div><div class="os" id="os"></div>
+<div class="sec"><i>02</i><b>カタログ</b><span class="cap">Каталог · нажми на папку</span></div><div class="fg" id="fg"></div>
+<div class="ft">Источники: Aptoide, Steam, GitHub, endoflife.date, Google News, расписания realme и Samsung, списки Apple. Даты волн — начало раздачи, до конкретного телефона и страны обновление может дойти позже. Aptoide отстаёт от Google Play на день-два.
+<div class="wm"><div class="hk">作</div><div><b>SANDALE0</b><span class="cap">design &amp; code · 2026</span></div></div></div>
+</main>
+<div class="vw">sandale0 ・ radar</div>
+<div class="bk" id="bk"></div><div class="sh" id="sh"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"#";
+const p2=n=>String(n).padStart(2,"0");
+const fmt=t=>{const d=new Date(t);return p2(d.getDate())+"."+p2(d.getMonth()+1)+" "+p2(d.getHours())+":"+p2(d.getMinutes())};
+const fN=n=>n>=1e6?(n/1e6).toFixed(1)+" млн":n>=1e3?Math.round(n/1e3)+" тыс":String(n);
+let D={items:[]},snd=localStorage.getItem("snd")!=="0",ctx=null,prev=null,busy=false,os=localStorage.getItem("os")==="1",RD={},sig0="";
+try{RD=JSON.parse(localStorage.getItem("rd")||"{}")}catch(e){}
+$("dt").textContent=new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"long",year:"numeric"});
+function tone(f){if(!snd)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();f.forEach((x,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.13;o.type="sine";o.frequency.value=x;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.45)})}catch(e){}}
+const isNew=i=>i.fresh&&RD[i.key]!==i.version;
+const ok=i=>i.version&&i.version!=="нет данных";
+const iconUrl=i=>i.kind==="steam"&&i.appid?"https://cdn.akamai.steamstatic.com/steam/apps/"+i.appid+"/library_600x900.jpg":(i.icon||"");
+/* ---------- phones ---------- */
+const mk=(d,l,s)=>s.split(",").map(n=>["realme "+n.trim(),d,l]);
+const PH={
+ realme:{t:"realme",os:"ColorOS 17",src:"расписание realme от 30.10.2026",mine:"realme 14 5G",rows:[
+  ...mk("2026-10-29","29 октября 2026","GT 8 Pro,GT 8 Pro Dream Edition"),...mk("2026-10-30","30 октября 2026","GT 7 Pro,16 Pro+ 5G,16 Pro 5G"),
+  ...mk("2026-11-01","ноябрь 2026","GT 7,GT 7 Dream Edition,GT 7T,16 5G,16 Lite 5G,15 Pro 5G,15 5G,15x 5G,15T 5G,P4 Pro 5G,P4 5G,Narzo 90 5G,Narzo 90x 5G"),
+  ...mk("2026-12-01","декабрь 2026","GT 6,GT 6T,16T 5G,16x 5G,14 Pro+ 5G,14 Pro 5G,14 5G,14T 5G,14x 5G,P4s 5G,P4x 5G,P4R 5G,P4 Power 5G,P3 Pro 5G,P3 5G,P3 Ultra 5G,P3 Lite 5G,P3x 5G,Narzo Power 5G,Narzo 100x 5G,Narzo 80 Pro 5G,Narzo 80 Lite 5G,Narzo 80x 5G"),
+  ...mk("2027-01-01","1 квартал 2027","P4 Lite,Narzo 80 Lite,Note 80,Note 80s,Note 70,Note 70s,Note 70T")]},
+ samsung:{t:"Samsung Galaxy",os:"One UI 9 · Android 17",src:"обзор TechRepublic от 05.10.2026",rows:[
+  ...["Z Fold8 Ultra","Z Fold8","Z Flip8"].map(n=>["Galaxy "+n,"out","с завода"]),
+  ...["S26 Ultra","S26+","S26"].map(n=>["Galaxy "+n,"out","вышла с 16.09.2026"]),
+  ...["S25 Ultra","S25+","S25","S25 Edge","S25 FE"].map(n=>["Galaxy "+n,"out","вышла (Корея), в других странах поэтапно"]),
+  ...["Z Fold7","Z Flip7"].map(n=>["Galaxy "+n,"out","вышла, США с 02.10.2026"]),
+  ...["S24 Ultra","S24+","S24","S24 FE","S23 Ultra","S23+","S23","S23 FE","Z Fold6","Z Flip6","Z Fold5","Z Flip5"].map(n=>["Galaxy "+n,"soon","ожидается, точной даты нет"])]},
+ iphone:{t:"iPhone",os:"iOS 27",src:"списки Apple и обзоры, сентябрь-октябрь 2026",rows:[
+  ...["18 Pro Max","18 Pro","Duo"].map(n=>["iPhone "+n,"out","с завода"]),
+  ...["Air","17 Pro Max","17 Pro","17","16e","16 Pro Max","16 Pro","16 Plus","16","15 Pro Max","15 Pro","15 Plus","15","14 Pro Max","14 Pro","14 Plus","14","13 Pro Max","13 Pro","13","13 mini","12 Pro Max","12 Pro","12","12 mini","11 Pro Max","11 Pro","11"].map(n=>["iPhone "+n,"out","вышла с 14.09.2026"]),
+  ["iPhone SE (3-го поколения)","out","вышла с 14.09.2026"],["iPhone SE (2-го поколения)","out","вышла с 14.09.2026"]]}};
+function state(r){if(r[1]==="out"||r[1]==="soon")return r[1];return new Date(r[1])<=new Date()?"roll":"soon"}
+const SL={out:"вышла",roll:"идёт раздача",soon:"ожидается"};
+/* ---------- groups ---------- */
+const G=[
+ {id:"steam",n:"Steam",m:k=>k.startsWith("steam:")||k==="app:com.valvesoftware.android.steam.community"},
+ {id:"google",n:"Google",m:k=>/^app:com\.(android\.chrome|google\.)/.test(k)},
+ {id:"chat",n:"Общение",m:k=>/^app:(org\.telegram|com\.discord|com\.zhiliaoapp)/.test(k)},
+ {id:"games",n:"Игры",m:k=>/^app:(com\.mojang|com\.miHoYo)/.test(k)},
+ {id:"tools",n:"Инструменты",m:k=>k.startsWith("gh:")}];
+function members(g){return D.items.map((x,n)=>[x,n]).filter(p=>p[0].kind!=="device"&&ok(p[0])&&g.m(p[0].key))}
+/* ---------- sheet ---------- */
+let open=false;
+function openSheet(h){$("sh").innerHTML='<div class="gr"></div>'+h;$("sh").scrollTop=0;$("bk").classList.add("on");$("sh").classList.add("on");if(!open){open=true;try{history.pushState({s:1},"")}catch(e){}}tone([660,880])}
+function closeSheet(pop){$("bk").classList.remove("on");$("sh").classList.remove("on");if(open){open=false;if(!pop){try{if(history.state&&history.state.s)history.back()}catch(e){}}}}
+window.addEventListener("popstate",()=>closeSheet(true));$("bk").onclick=()=>closeSheet();
+function row(i,n){
+  const d=i.details||{},u=iconUrl(i),sb=[];if(d.players!=null)sb.push("онлайн "+fN(d.players));if(d.size)sb.push(d.size+" МБ");if(d.rating)sb.push("★ "+d.rating.toFixed(1));if(!sb.length&&i.date)sb.push(i.date);
+  const kv=[["Версия",i.version],["Дата",i.date],["Код версии",d.vercode],["Размер",d.size?d.size+" МБ":""],["Загрузки",d.downloads?fN(d.downloads):""],["Рейтинг",d.rating?d.rating.toFixed(2):""],["Онлайн сейчас",d.players!=null?fN(d.players):""],["Автор",d.developer||d.author]].filter(c=>c[1]);
+  const H=(i.history||[]).map(h=>`<div class="hs"><b>${esc(h.v)}</b> · ${h.first?"первое наблюдение":"обновление"} · ${fmt(h.at)}</div>`).join("");
+  const ban=i.kind==="steam"&&i.appid?`<img class="bn" loading="lazy" src="https://cdn.akamai.steamstatic.com/steam/apps/${i.appid}/header.jpg" onerror="this.remove()" alt="">`:"";
+  return `<div class="it" id="i${n}"><button class="ih ${u?"":"ni"}" data-n="${n}">${u?`<div class="ic" style="--c:${esc(i.color||"#3a3f55")}"><img loading="lazy" src="${esc(safe(u))}" onerror="this.parentNode.remove()" alt=""></div>`:""}<div><div class="nm">${esc(i.name)}${isNew(i)?'<span class="seal">新</span>':""}</div><div class="sb">${esc(sb.join(" · "))}</div></div><div class="vr">${esc(i.version)}</div></button>
+  <div class="bd"><div><div class="bi">${ban}<div class="dl">${kv.map(c=>`<div><span>${c[0]}</span><b>${esc(c[1])}</b></div>`).join("")}</div>${d.snippet?`<div class="sn">${esc(d.snippet)}</div>`:""}${i.error?`<div class="er">Не удалось обновить: ${esc(i.error)}</div>`:""}${H?`<div class="cap" style="margin:8px 0 2px">История</div>${H}`:""}<div style="margin-top:10px">${i.url?`<a href="${esc(safe(i.url))}" class="tx">Открыть ↗</a>`:""}<button class="tx" data-r="${n}">Прочитано</button></div></div></div></div></div>`}
+function folder(id){
+  const g=G.find(x=>x.id===id),M=members(g);
+  openSheet(`<div class="cap">Каталог · ${M.length}</div><h2>${esc(g.n)}</h2>${M.map(p=>row(p[0],p[1])).join("")||'<div class="sn">Данных пока нет, нажми «Проверить».</div>'}`);
+}
+function phones(id){
+  const P=PH[id],it=D.items.find(x=>x.key==="dev:"+id)||{};
+  const R=P.rows.map(r=>({n:r[0],s:state(r),l:r[2]})),ord={out:0,roll:1,soon:2};
+  const body=(q)=>{let h="",last="";R.filter(r=>!q||r.n.toLowerCase().includes(q)).sort((a,b)=>ord[a.s]-ord[b.s]).forEach(r=>{if(r.s!==last){last=r.s;h+=`<div class="cap gl">${SL[r.s]}</div>`}
+    h+=`<div class="mr"><div class="mn">${esc(r.n)}${r.n===P.mine?'<span class="mine">твой</span>':""}<div class="md">${esc(r.l)}</div></div><span class="chip ${r.s}">${SL[r.s]}</span></div>`});return h||'<div class="sn">Ничего не найдено</div>'};
+  const head=ok(it)?(id==="iphone"?"Последняя версия: "+it.version:"Свежее: "+it.version):"";
+  openSheet(`<div class="cap">${esc(P.t)} · ${R.length} моделей</div><h2>${esc(P.os)}</h2><div class="sn">${esc(head)}${it.url?` <a class="tx" href="${esc(safe(it.url))}">читать ↗</a>`:""}<br><span style="color:var(--mid)">Показаны только модели, которые поддерживают последнюю версию. Источник: ${esc(P.src)}.</span></div><input class="q" id="q" placeholder="Найти модель" autocomplete="off"><div id="ml">${body("")}</div>`);
+  $("q").oninput=e=>{$("ml").innerHTML=body(e.target.value.trim().toLowerCase())};
+}
+function other(id){const it=D.items.find(x=>x.key==="dev:"+id)||{};openSheet(`<div class="cap">Система</div><h2>${esc((it.name||id).split(" · ")[1]||id)}</h2><div class="sn">${ok(it)?esc(it.version)+(it.date?" · "+esc(it.date):""):"Нажми «Проверить»."}${it.url?`<br><a class="tx" href="${esc(safe(it.url))}">читать ↗</a>`:""}</div><div class="sn" style="color:var(--mid)">Список моделей для этой системы пока не добавлен.</div>`)}
+/* ---------- render ---------- */
+function tiles(){
+  const T=new Date(2026,11,29),dd=Math.ceil((T-Date.now())/864e5),L=D.items.filter(x=>x.kind==="device");
+  if(!L.length){$("os").innerHTML='<div class="sn">Нажми «Проверить», и здесь появятся системы.</div>';return}
+  $("os").innerHTML=L.map((x,n)=>{
+    const id=x.key.slice(4),pr=x.name.split(" · "),eol=id==="iphone"||id==="android",o=ok(x);
+    let big=eol?(o?x.version:"—"):"→",line=o?(eol?(x.date?"вышла "+x.date:""):x.version):"нет данных";
+    if(id==="realme"){big=os?"OK":dd>0?dd+" дн.":"окно";line="До 29 декабря, нажми и найди свой телефон"}
+    if(PH[id])line=PH[id].rows.length+" моделей · нажми";
+    return `<button class="t t${n%4}" data-tilt data-d="${id}"><span class="cap">${esc(pr[0])}</span><h3>${esc(pr[1]||pr[0])}</h3><div class="v">${esc(big)}</div><p>${esc(line)}</p></button>`}).join("");
+}
+function folders(){
+  $("fg").innerHTML=G.map((g,i)=>{const M=members(g),nw=M.filter(p=>isNew(p[0])).length,ic=M.map(p=>p[0]).filter(x=>iconUrl(x)).slice(0,3);
+    return `<button class="fd" data-tilt data-g="${g.id}"><span class="num">${p2(i+1)}</span><div class="fi">${ic.map(x=>`<i style="--c:${esc(x.color||"#3a3f55")}"><img loading="lazy" src="${esc(safe(iconUrl(x)))}" onerror="this.parentNode.remove()" alt=""></i>`).join("")}</div><div class="fn">${esc(g.n)}</div><div class="fc">${M.length} шт.${nw?` · <b>${nw} нов.</b>`:""}</div></button>`}).join("");
+}
+function render(){
+  tiles();folders();
+  const tot=D.items.filter(x=>x.kind!=="device"&&ok(x));$("a").textContent=tot.length;$("b").textContent=tot.filter(isNew).length;
+  if(D.updated){const m=Math.round((Date.now()-D.updated)/60000);$("c").textContent=m<1?"сейчас":m<60?m+" мин":Math.floor(m/60)+" ч";$("st").textContent="Проверено "+fmt(D.updated)+". Фоновая проверка идёт сама раз в пару часов."}
+  $("snd").textContent="звук: "+(snd?"вкл":"выкл");
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-g]");if(g){folder(g.dataset.g);return}
+  const t=e.target.closest("[data-d]");if(t){const id=t.dataset.d;PH[id]?phones(id):other(id);return}
+  const h=e.target.closest(".ih");if(h){tone([880]);$("i"+h.dataset.n).classList.toggle("open");return}
+  const r=e.target.closest("[data-r]");if(r){const i=D.items[+r.dataset.r];RD[i.key]=i.version;localStorage.setItem("rd",JSON.stringify(RD));tone([660,880]);const n=r.dataset.r,was=$("i"+n);was.querySelector("[data-r]").textContent="Отмечено ✓";folders();$("b").textContent=D.items.filter(x=>x.kind!=="device"&&ok(x)&&isNew(x)).length}
+});
+/* 3D tilt (one delegated listener) */
+let tl=null;
+document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest("[data-tilt]");if(tl&&tl!==el){tl.style.setProperty("--rx","0deg");tl.style.setProperty("--ry","0deg")}tl=el;if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty("--rx",(-((e.clientY-r.top)/r.height-.5)*18).toFixed(1)+"deg");el.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*18).toFixed(1)+"deg")},{passive:true});
+["pointerup","pointercancel"].forEach(v=>document.addEventListener(v,()=>{if(tl){tl.style.setProperty("--rx","0deg");tl.style.setProperty("--ry","0deg");tl=null}},{passive:true}));
+/* hero parallax: gyro or finger */
+const hero=$("hero");let tx=0,ty=0,cx=0,cy=0,raf=0;
+function loop(){cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;hero.style.setProperty("--px",cx.toFixed(2));hero.style.setProperty("--py",cy.toFixed(2));raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.01)?requestAnimationFrame(loop):0}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+window.addEventListener("deviceorientation",e=>{if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,((e.beta||0)-50)/25));kick()},{passive:true});
+hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;kick()},{passive:true});
+document.addEventListener("visibilitychange",()=>document.body.classList.toggle("pause",document.hidden));
+$("snd").onclick=()=>{snd=!snd;localStorage.setItem("snd",snd?"1":"0");render();tone([660,880])};
+$("th").onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme==="dark";d.setAttribute("data-theme",dark?"light":"dark")};
+function load(){
+  busy=false;$("go").disabled=false;$("go").textContent="Проверить →";
+  let raw="{}";try{raw=window.Android?Android.getData():"{}"}catch(e){}
+  let d={};try{d=JSON.parse(raw)}catch(e){}
+  if(!d.items){tiles();folders();return d}
+  if(raw===sig0){return d}sig0=raw;
+  D=d;render();
+  const sg=D.items.filter(isNew).map(i=>i.key+i.version).join("|");
+  if(prev!==null&&sg!==prev)tone([784,988,1175]);prev=sg;return d;
+}
+window.onData=load;
+function check(){if(busy||!window.Android)return;busy=true;$("go").disabled=true;$("go").textContent="Проверяю…";Android.checkNow()}
+$("go").onclick=check;
+const d0=load();if(!d0.items||Date.now()-d0.updated>30*60000)check();
+</script></body></html>
